@@ -2,8 +2,8 @@
 
 - Proyecto: Fábrica ARNES/SDD Python
 - Versión: 2.0.0
-- Fecha: 2026-06-20
-- Runtime verificado: Python 3.13.5
+- Fecha: 2026-12-14
+- Runtime verificado: Python 3.13.13
 - Resultado: Incremento 1 aceptado; Incremento 2 no iniciado
 
 ## Entregado
@@ -18,7 +18,7 @@
 - SQLite transaccional con migración base y recuperación de runs;
 - logging JSONL mediante structlog;
 - CLI Typer con `init`, `validate-work-order` y `--version`;
-- 52 casos recogidos: 51 aprobados y 1 omitido por limitación del host.
+- 52 pruebas ejecutadas y aprobadas.
 
 No se implementó ninguna parte de VALORANT.
 
@@ -27,10 +27,10 @@ No se implementó ninguna parte de VALORANT.
 | Comando | Exit code | Resultado |
 |---|---:|---|
 | `python -m ruff check .` | 0 | All checks passed |
-| `python -m ruff format --check .` | 0 | 33 archivos ya formateados |
-| `python -m pyright` | 0 | 0 errores, 0 warnings |
-| `python -m pytest` | 0 | 51 passed, 1 skipped |
-| `python -m pytest --cov=factory --cov-report=term-missing --cov-report=json --cov-fail-under=90` | 0 | 97.41 % |
+| `python -m ruff format --check factory tests` | 0 | 33 archivos ya formateados |
+| `python -m pyright` | 0 | 0 errores, 0 warnings, 0 informations |
+| `python -m pytest` | 0 | 52 passed |
+| `python -m pytest --cov=factory --cov-report=term-missing --cov-report=json` | 0 | 97.41 % |
 | `python -m pip install --editable . --no-deps` | 0 | paquete 2.0.0 instalado |
 | `factory --version` | 0 | `2.0.0` |
 | `factory init` | 0 | SQLite y JSONL creados en `.factory/` |
@@ -60,9 +60,11 @@ cubiertas y 97.41 % total. El SHA-256 normalizado de la orden bootstrap es
 3. La CLI completa, registros, PolicyEngine, OrchestratorGraph, HarnessRunner,
    SandboxManager y agentes pertenecen a incrementos posteriores.
 4. Docker está planificado para el Incremento 10.
-5. El workspace de origen no era un repositorio Git; no se ejecutó init, merge,
-   commit, push ni ninguna operación remota.
+5. El workspace de origen no era un repositorio Git. Posteriormente se inicializó
+   un repositorio local en la rama `main`, se configuró el remoto de GitHub y se
+   realizó un push exitoso al repositorio
+   `DanielBilxes/proyecto-espe3-fabrica-agentes`. Los cambios posteriores de
+   documentación están pendientes de un nuevo commit.
 
 Estas brechas no contradicen el alcance del Incremento 1 y permanecen visibles; no
 se declara avance sobre ellas.
-
