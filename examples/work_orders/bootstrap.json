@@ -1,0 +1,62 @@
+{
+  "schema_version": "2.0",
+  "work_order_id": "WO-FACTORY-BOOTSTRAP-001",
+  "project_id": "FACTORY-ARNES-SDD",
+  "objective": "Construir el Incremento 1 de la nueva fábrica ARNES/SDD en Python",
+  "work_type": "implementation",
+  "scope": {
+    "include": [
+      "estructura del repositorio",
+      "CLI",
+      "schemas",
+      "persistencia SQLite",
+      "logging",
+      "configuración",
+      "pruebas unitarias"
+    ],
+    "exclude": [
+      "deploy",
+      "merge",
+      "red externa",
+      "secretos",
+      "infraestructura externa",
+      "aplicación VALORANT"
+    ]
+  },
+  "inputs": [
+    {
+      "input_id": "IN-001",
+      "path": "ESPECIFICACION_COMPLETA_NUEVA_FABRICA_ARNES_SDD_PYTHON.md",
+      "trust": "trusted",
+      "classification": "internal"
+    }
+  ],
+  "constraints": {
+    "network": "deny_by_default",
+    "sandbox_required": true,
+    "dry_run": false,
+    "risk_level": "low",
+    "max_retries": 2,
+    "max_cost": 0,
+    "max_latency_seconds": 1800
+  },
+  "expected_outputs": [
+    "pyproject.toml",
+    "factory/cli",
+    "factory/schemas",
+    "factory/state",
+    "tests/unit",
+    "README.md",
+    "implementation-report.md"
+  ],
+  "approval_required_for": [
+    "deploy",
+    "merge",
+    "secret_access",
+    "external_write",
+    "database_write",
+    "infrastructure_change",
+    "cost_increase"
+  ]
+}
+
